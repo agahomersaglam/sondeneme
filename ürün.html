@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <table id="urun_tablo">
+    <tr>
+        
+        <th>ürün isimi</th>
+        <th>ürün fiyatı</th>
+        <th>ürün karı</th>
+        <th>satialan ürün</th>
+        <th>toplam kar</th>
+        
+    </tr>
+</table>
+    <div id="knt">
+        <a href="giris.html">
+                    <button id="geri">giriş</button>
+        </a>
+        <button id="söz">lisans sözleşmesi</button>
+       <button class="yeni_hesap">
+  <span class="sembol">+</span>
+</button>
+<textarea  class="arama" placeholder="ara">
+    <span class="sembol2">🔎</span>
+</textarea>
+<script>
+arama.addEventListener("mousemove", (e) => {
+  const lll = arama.getBoundingClientRect(); 
+  const x = e.clientX - rect.left; 
+  const y = e.clientY - rect.top;  
+
+  sembol2.style.left = `${x}px`;
+  sembol2.style.top = `${y}px`;
+});
+
+arama.addEventListener("mouseleave", () => {
+  sembol2.style.left = `50%`;
+  sembol2.style.top = `50%`;
+  sembol2.style.transform = `translate(-50%, -50%)`; 
+});
+
+
+    const arama = document.querySelector(".arama");
+    const sembol2 = document.querySelector(".sembol2")
+</script>
+
+<style>
+    .sembol2 {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: left 0.1s, top 0.1s; 
+}
+
+
+.arama {
+    background-color: #e6fff2;
+    height: 50px;
+    width: 50px;
+    border-radius: 100px;
+    border: solid black 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.yeni_hesap {
+    background-color: #e6fff2;
+    height: 50px;
+    width: 50px;
+    border-radius: 100px;
+    border: solid black 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.sembol {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: left 0.1s, top 0.1s; 
+}
+</style>
+
+<script>
+   
+
+const btn = document.querySelector(".yeni_hesap");
+const icon = btn.querySelector(".sembol");
+
+btn.addEventListener("mousemove", (e) => {
+  const rect = btn.getBoundingClientRect(); 
+  const x = e.clientX - rect.left; 
+  const y = e.clientY - rect.top;  
+
+  icon.style.left = `${x}px`;
+  icon.style.top = `${y}px`;
+});
+
+btn.addEventListener("mouseleave", () => {
+  icon.style.left = `50%`;
+  icon.style.top = `50%`;
+  icon.style.transform = `translate(-50%, -50%)`; 
+});
+</script>
+       <form action="" id="frm">
+            <label for="stok_durum">stok noptları</label>
+            <input type="text" id="stok_durum">
+
+            <label for="stok_adi">stok adi</label>
+            <input type="text" id="stok_adi">
+
+            <label for="stok_urun">stoklanacak ürünün adı</label>
+            <input type="text" id="stok_urun">
+
+            <label for="stok_sayi">stoklanacak ürün sayısı</label>
+            <input type="text" id="stok_sayi">
+        </form>
+        <div id="stok_ekran"></div>
+    <form id="form2">
+    <label for="urun_ismi">ürün ismi</label>
+    <input type="text" id="urun_ismi">
+
+    <label for="urun_fiyat">ürün fiyat</label>
+    <input type="text" id="urun_fiyat">
+
+    <label for="urun_kar">ürün kar</label>
+    <input type="text"  id="urun_kar">
+    
+    <label for="satilan_sayi">kaç adet ürün satıldı</label>
+    <input type="text" id="satilan_sayi">
+
+     <button id="acikla">ürün tablosu</button>
+    </form>
+<script>
+        document.getElementById("not").addEventListener("click",function(){
+             let stk_ad = document.getElementById("stok_adi").value;
+             let stk_not = document.getElementById("stok_durum").value;
+             let stk_urun = document.getElementById("stok_urun").value;
+              let stk_sayi = document.getElementById("stok_sayi").value;
+              document.getElementById("stok_ekran").innerText = "sizin stok verilerinin" +  " " + stk_ad  + " "+ stk_not +" "+ stk_sayi+ stk_urun;
+
+        });
+
+function sözlewsme (){
+    alert("sözleşmemiz için giriş sayfasına gidin");
+  }
+
+
+        
+    
+    document.getElementById("acikla").addEventListener("click",function(){
+        const isim =  document.getElementById("urun_ismi").value;
+        const fiyat = document.getElementById("urun_fiyat").value;
+        const kar = document.getElementById("urun_kar").value;
+        const satilan_sayi = document.getElementById("satilan_sayi").value;
+        const toplam_kar = (satilan_sayi * kar);
+
+
+        let tablo = document.getElementById("urun_tablo");
+        let yenisatir = tablo.insertRow();
+        let satir = yenisatir.insertCell(0);
+        let satir2 = yenisatir.insertCell(1);
+        let satir3 = yenisatir.insertCell(2);
+        let satir4 = yenisatir.insertCell(3);
+        let satir5 = yenisatir.insertCell(4);
+        
+        satir.innerText = isim;
+        satir2.innerText = fiyat;
+        satir3.innerText = kar;
+        satir4.innerText = satilan_sayi;
+        satir5.innerText  = toplam_kar;
+    })
+</script>
+
+    <style>
+        #söz{
+            background-color: purple;
+            color: black;
+            border: solid black 2px ;
+            border-radius: 15px;
+            height: 40px;
+            width: 80px;
+            margin-right: 5px;
+            padding: 2px;
+            right: 180px;
+        }
+        #stok_ekran{
+        box-shadow: 0 0 10px black;
+            background-color: blue;
+            color: white;
+            border: solid black 2px;
+            border-radius: 15px;
+            height: 200px;
+            width: 150px;
+            position: fixed;
+            right: 0px;
+            bottom: 0px;
+        }
+        #stok_sayi{
+            color: white;
+            background-color: darkblue;
+            border: solid black 2px;
+            border-radius: 15px;
+            width: 80px;
+            height: 35px;
+
+        }
+        #stok_urun{
+            color: white;
+            background-color: darkblue;
+            border-radius: 15px;
+            height: 35px;
+            width: 80px;
+            border: solid black 2px;
+        }
+        #stok_adi{
+            color: white;
+            background-color: darkblue;
+            border: solid black 2px;
+            border-radius: 15px;
+            height: 35px;
+            width: 80px;
+        }
+        #stok_durum{
+            color: white;
+            margin-top: 2px;
+            margin-bottom: 2px;
+            background-color: darkblue;
+            color: white;
+            border-radius: 15px;
+            border: solid black 2px;
+            height: 35px;
+            width: 80px;
+        }
+        #frm{ 
+             right: 300px;
+            bottom: 0px;
+            box-shadow: 0 0 10px black;
+            background-color: blue;
+            color: white;
+            height: 210px;
+            width: 190px;
+            border-radius: 15px;
+            border: solid black 2px;
+            position: fixed;
+        }
+        #coklu{
+            position: fixed;
+            bottom: 0px;
+            float: right;
+            right: 0px;
+        }
+        #coklu2 button{
+            display: none;
+        }
+        #arama{
+            margin-right: 5px;
+            margin-top: 3px;
+            margin-bottom: 3px;
+            box-shadow:  0 0 10px black;
+            width: 80px;
+            border-radius: 15px;
+            border: solid grey 2px;
+            position: absolute;
+            margin-right: 3px;
+            margin-top: 3px;
+            float: right;
+            right: 206px;
+        }
+        #satilan_sayi{
+            border-radius: 15px;
+            border: solid black 2px;
+            margin-top: 3px;
+            margin-bottom: 3px;
+            margin-left: 5px;
+            height: 40px;
+            width: 100px;
+        }
+        #urun_ismi{
+            border-radius: 15px;
+            height: 40px;
+            border: solid black 2px;
+            width: 100px;
+            margin-top: 3px;
+            margin-left: 3px;
+            margin-right: 5px;
+        }
+        #urun_fiyat{
+            border-radius: 15px;
+            height: 40px;
+            width: 100px;
+            border: solid black 2px;
+            margin-right: 5px;
+            margin-top: 3px;
+            margin-bottom: 3px;
+        }
+        #urun_kar{
+            border-radius: 15px;
+            border: solid black 2px;
+            height: 40px;
+            width: 100px;
+            margin-right: 5px;
+            margin-top: 3px;
+            margin-bottom: 3px;
+            margin-left: 5px;
+        }
+        #urun_tablo{
+            padding-top: 3px;
+            border-radius: 15px;
+            border: solid black 3px;
+            color: black;
+            position: fixed;
+            right: 0px;
+            bottom: 250px;
+            background-color: blue;
+            position: fixed;
+            top: 65px;
+            color: white;
+        }
+        #form2{
+            color: white;
+            background-color: darkblue;
+            height: 350px;
+            width: 500px;
+            border-radius: 15px;
+            position:fixed;
+            bottom: 5px;
+        }
+        #acikla{
+            padding-top: 3px;
+            background-color: blueviolet;
+            border-radius: 15px;
+            padding: 3px;
+            float: right;
+            height: 40px;
+            width: 100px;
+            border: solid black 2px;
+            top: 2px;
+            margin-right: 5px;
+        }
+        #geri{
+            margin-right: 3px;
+            border: solid black 2px;
+            background-color: blueviolet;
+            border-radius: 15px;
+            padding: 2px;
+            float: right;
+            height: 40px ;
+            width: 100px;  
+            margin-top:3px ;
+      }
+        html{
+            background-color: white;
+        }
+        #knt{
+            background-color: blue;
+            width: 100vw;
+            height: 50px;
+            left: 0px;
+            position: fixed;
+            top: 0px;
+        }
+    </style>
+</body>
+</html>

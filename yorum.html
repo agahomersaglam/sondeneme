@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="kont">
+        <textarea id="arama" placeholder="veri göndewrilecek kişi verileri">🔎</textarea>
+    </div>
+    <style>
+        #kont{
+          background-color: #1345B5;
+          width: 100%;
+          height: 65px;
+          top: 0px;
+        }
+        #arama{
+            border-radius: 15px;
+            border: solid black 2px;
+            height: 45px;
+            width: 100px;
+            box-shadow: 0 0 10px black;
+            top:3px;
+            float: right;
+        }
+    </style>
+    <list id="kulanim_listesi">
+        <p>LiveWorld de nasıl mesajlaşırım</p>
+        <ol>
+            <li>öncelikle atacağım konu veya veriyi girerim</li>
+            <li>ardından atacagom kişin verisin girrim </li>
+            <li>dah sonra kontreol yuvarlak kontrol yerine kontrol vey aherhangi bir kelime yazarım </li>
+            <li>son iş olarak gönderi butonuna tıklar gve gelen onay mesajını beklerim</li>
+            <li>not:eğer hata aalırsanız her yeri doldurmalısınz</li>
+        </ol>
+    <list>
+    <p>LiveWorld mesajlaşma uygulama içinde farlı uygulamaya geçmeden nönmeli verilerinini paylaşmınızı sağlar.LiveWorld 
+        %100 güven ile önemli verilerinizi saklamınza yardımcı olur
+    </p>
+    <script>
+        function veri_onayi (){
+         let  gönderi = document.getElementById("kisi_veri").value;
+         let  kontrol = document.getElementById("kontrol_veri");
+            if(gönderi.trim() === ""){
+                alert("lütfan tüm yerleri doldurun")
+                kontrol.style.backgroundColor = "red";
+            }
+            else{
+                alert("verilerinizi başarıyl agönderilmiştir")
+              kontrol.style.backgroundColor = "green";
+            }
+        }
+    </script>
+    <div id="yorum">
+        <textarea name="" id="yorum1"></textarea>
+        <label for="kisi_veri"></label>
+        <input type="text" id="kisi_veri" placeholder="atıcağınız kişinin kişi versini yazın">
+        <button id="gonder" type="text" onclick="veri_onayi()">gönder</button>
+        <input placeholder="kontrol için yazın" type="text" id="kontrol_veri">
+    </div>
+    <style>
+        #kulanim_listesi{
+            background-color: white;
+            border-radius: 15px;
+            border: solid black 2px;
+            box-shadow: 0 0 10px black;
+            height: 100px;
+            width: 200px;
+        }
+        #kontrol_veri{
+            height:60px;
+            width: 60px;
+            border: solid 2px black;
+            border-radius: 100px;
+            background-color: white;
+        }
+        p{
+            color: whiteç                                                                                                                                           ;
+        }
+        html{
+            background-color: #30394F;
+        }
+        #yorum1{
+            background-color: white;
+            border-radius: 15px;
+            border:  solid black 2px;
+            margin-right: 5px;
+            box-shadow: 0 0 10px black;
+            margin-top: 3px;
+            margin-left: 3px;
+        }
+        #yorum{
+            box-shadow: 0 0 10px black;
+            position: fixed;
+            margin-left: 450px;
+            background-color: white;
+            border: solid black 2px;
+            border-radius: 15px;
+            height: 150px;
+            width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px black;
+        }
+        #gonder{
+            background-color: white;
+            box-shadow: 0 0 10px black;
+            border-radius: 15px;
+            border: solid black 2px;
+            height: 25px;
+            width: 60px;
+
+        }
+        #kisi_veri{
+            background-color: white;
+            box-shadow: 0 0 10px black;
+            height: 35px;
+            width: 90px;
+            border-radius: 15px;
+            border:  solid black 2px;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveWorld</title>
+</head>
+<body>
+    <form action="" id="form1">
+        <h2>Giriş için</h2>
+        <label for="isim">isminiz</label>
+        <input type="text" id="isim">
+
+        <label for="yas">yaşınız</label>
+        <input type="text" id="yas">
+
+        <label for="firma">firmanızın ismi</label>
+        <input type="text" id="firma">
+        <label for="butce">bütçeniz</label>
+        <input type="text" id="butce">
+
+        <label for="firma_not">firmanız ile  ilgili notlarınızı söyleyin</label>
+        <input type="text" id="firma_not">
+
+        <button id="giris" type="button">selamlamak için</button>
+    <div id="sonuc5"></div>
+    </form>
+<style>
+    #veri10{
+        background-color: white;
+        border-radius: 15px;
+        box-shadow:  0 0 10px black ;
+        border: solid black 2px;
+        height: 55px;
+        width: 120px;
+        float: right;
+        top: 0px;
+        position: absolute;
+    }
+    #veri11{
+        background-color: white;
+        border: solid black 3px;
+        border-radius: 15px;
+        height: 50px;
+        width: 100px;
+        box-shadow: 0 0 10px black;
+}
+</style>
+
+<button id="veri11">kişi verrsi almak için tıkla</button>
+<div id="veri10"></div>
+    <script>
+        document.getElementById("veri11").addEventListener("click",function(){
+              let veri_rndm =  Math.floor(Math.random() * (200 - 10 + 1)) + 10;
+        document.getElementById("veri10").innerHTML = 
+        "licwworl size "+" "+veri_rndm +" "+"verisini veriri";
+        alert("lütfen sadece bir kere kişi  verisi alın");
+ 
+        });
+          
+
+      
+        document.getElementById("giris").addEventListener("click" , function(){
+        let isim =  document.getElementById("isim").value;
+         let yas= document.getElementById("yas").value;
+       let firma =  document.getElementById("firma").value;
+        document.getElementById("sonuc5").innerHTML =
+         "hoşgeldin" +" "+ isim +" "+ "hedef"+ " "+ firma +" "+ "hdefin de sana başıral dileriz";
+        });   
+    </script>
+    <style>
+        #veri_gostre{
+            background-color: black;
+            color: white;
+            border-radius: 15px;
+            border: solid blue 2px;
+        }
+        #firma_not{
+            height: 45px;
+            width: 100px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 0 10px black;
+            border: solid black 2px;
+            margin-left: 5px;
+            margin-top: 5px;
+        }
+        #butce{
+            background-color: white;
+            border: solid black 2px;
+            box-shadow: 0  0 10 px black;
+            border-radius: 15px;
+            height:45px ;
+            width: 100px;
+            padding-top: 5px;
+        }
+        p{
+            margin-top: 90px;
+            color:white;
+        }
+        #kullanici{
+            padding: 4px;
+            background-color: white;
+            border-radius: 15px;
+            border: solid black 2px;
+            box-shadow: 0 0 10px black;
+            height: 45px;
+            width: 100px;
+           margin-top: 30px;
+            float: left;
+            position: fixed;
+        }
+        #sonuc5{ 
+            font-size: medium;
+            color: blue;
+            box-shadow: 0 0 10px black;
+            background-color: white;
+            height: 60px;
+            width: 200px;
+            border-radius: 15px;
+            border: solid black 2px;
+            position: fixed;
+            right: 150px;
+            bottom: 50px;
+        }
+        #giris{
+            box-shadow: 0 0 10px black;
+            height: 40px;
+            width: 100px;
+            border: solid black 2px;
+            border-radius: 15px;
+            right: 45px;
+            position: fixed;
+            bottom: 50px;
+        }
+        #firma{
+            height: 40px;
+            width: 100px;
+            border-radius: 15px;
+            border: solid black 2px;
+        }
+        #isim{
+            height: 40px;
+            width: 100px;
+            border-radius: 12px;
+            border: solid black 2px;
+        }
+        #yas{
+            height: 40px;
+            width: 100px;
+            border: solid black 2px;
+            border-radius: 15px;
+        }
+        #form1{
+            box-shadow: 0 0 10px;
+            margin-top: 20px;
+            margin-left: 350px;
+            border: solid black 2px;
+            border-radius: 15px;
+            width: 600px;
+            height: 500px;
+
+        }
+        html{
+            background-color: #52629C;
+        }
+    </style>
+        
